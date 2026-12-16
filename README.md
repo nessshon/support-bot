@@ -15,7 +15,7 @@ group, and admins answer right in the topic.
 **Features**:
 * **Both ways.** Messages, edits, replies and reactions reach the other side; forwards keep their source.
 * **Delivery.** Undelivered messages are queued and sent later, in order; albums stay albums.
-* **Control.** Block a user, turn on silent mode for a topic, see the user's details. New users pass a captcha.
+* **Control.** Block a user, turn on silent mode for a topic, see the user's details. New users pass a captcha unless it is turned off.
 * **Languages.** A file per language in [locales](https://github.com/nessshon/support-bot/tree/main/locales); users pick theirs, the group has its own.
 
 **About Limits**:
@@ -106,18 +106,19 @@ docker compose up -d
 
 Here is a comprehensive reference guide for the environment variables used in the project:
 
-| Variable             | Description                                                                                                 | Example               |
-|----------------------|-------------------------------------------------------------------------------------------------------------|-----------------------|
-| `BOT_TOKEN`          | Bot token, obtained from [@BotFather](https://t.me/BotFather)                                               | `123456:qweRTY`       |
-| `BOT_DEV_ID`         | User ID of the bot developer, who gets error reports                                                        | `123456789`           |
-| `BOT_GROUP_ID`       | Group ID where the bot operates                                                                             | `-100123456789`       |
-| `BOT_EMOJI_ID`       | The custom emoji ID for the group's topic.                                                                  | `5417915203100613993` |
-| `BOT_GROUP_LANGUAGE` | Optional. Language of everything the bot writes to the group, a file name from `locales`, `en` by default   | `ru`                  |
-| `REDIS_HOST`         | The hostname or IP address of the Redis server                                                              | `redis`               |
-| `REDIS_PORT`         | The port number on which the Redis server is running                                                        | `6379`                |
-| `REDIS_DB`           | The Redis database number                                                                                   | `0`                   |
-| `REDIS_USERNAME`     | Optional. Redis ACL username                                                                                | `default`             |
-| `REDIS_PASSWORD`     | Optional. Redis password                                                                                    | `p@ss:w/rd`           |
+| Variable              | Description                                                                                               | Example               |
+|-----------------------|-----------------------------------------------------------------------------------------------------------|-----------------------|
+| `BOT_TOKEN`           | Bot token, obtained from [@BotFather](https://t.me/BotFather)                                             | `123456:qweRTY`       |
+| `BOT_DEV_ID`          | User ID of the bot developer, who gets error reports                                                      | `123456789`           |
+| `BOT_GROUP_ID`        | Group ID where the bot operates                                                                           | `-100123456789`       |
+| `BOT_EMOJI_ID`        | The custom emoji ID for the group's topic.                                                                | `5417915203100613993` |
+| `BOT_GROUP_LANGUAGE`  | Optional. Language of everything the bot writes to the group, a file name from `locales`, `en` by default | `ru`                  |
+| `BOT_CAPTCHA_ENABLED` | Optional. `false` lets new users write without a captcha, `true` by default                               | `false`               |
+| `REDIS_HOST`          | The hostname or IP address of the Redis server                                                            | `redis`               |
+| `REDIS_PORT`          | The port number on which the Redis server is running                                                      | `6379`                |
+| `REDIS_DB`            | The Redis database number                                                                                 | `0`                   |
+| `REDIS_USERNAME`      | Optional. Redis ACL username                                                                              | `default`             |
+| `REDIS_PASSWORD`      | Optional. Redis password                                                                                  | `p@ss:w/rd`           |
 
 ## Recommended Hosting Provider
 

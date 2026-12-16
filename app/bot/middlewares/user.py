@@ -26,7 +26,7 @@ class UserMiddleware(BaseMiddleware):
         context: EventContext = data[EVENT_CONTEXT_KEY]
         user_data = None
         if context.chat and context.chat.type == "private" and context.user:
-            user_data = await self.private_user(users, context.user)
+            user_data = await self.private_user(users, context.user, config.bot.CAPTCHA_ENABLED)
         elif context.chat_id == config.bot.GROUP_ID and context.thread_id is not None:
             user_data = await users.get_user_by_topic(context.thread_id, config.bot.GROUP_ID)
         data["user_data"] = user_data
@@ -46,7 +46,7 @@ class UserMiddleware(BaseMiddleware):
         return await handler(event, data)
 
     @staticmethod
-    async def private_user(users: UserStorage, user: User) -> UserData:
+    async def private_user(users: UserStorage, user: User, captcha_enabled: bool) -> UserData:
         username = f"@{user.username}" if user.username else "-"
         # With one language there is nothing to choose
         language_code = next(iter(SUPPORTED_LANGUAGES)) if len(SUPPORTED_LANGUAGES) == 1 else None
@@ -63,7 +63,7 @@ class UserMiddleware(BaseMiddleware):
                     username=username,
                     created_at=datetime.now(UTC).strftime("%Y-%m-%d %H:%M:%S %Z"),
                     language_code=language_code,
-                    is_verified=False,
+                    is_verified=not captcha_enabled,
                 )
             )
 
@@ -74,6 +74,9 @@ class UserMiddleware(BaseMiddleware):
             changed["username"] = username
         if language_code and user_data.language_code != language_code:
             changed["language_code"] = language_code
+        # Had not passed the captcha when it was turned off
+        if not captcha_enabled and not user_data.is_verified:
+            changed["is_verified"] = True
         if not changed:
             return user_data
         return await users.patch_user(user.id, **changed) or user_data
