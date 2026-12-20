@@ -9,7 +9,7 @@
 **Support Bot** is a Telegram bot for feedback: every user who writes to the bot gets their own topic in your forum
 group, and admins answer right in the topic.
 
-* Bot example: [@nessshonSupportBot](https://t.me/nessshonSupportBot)
+* Bot example: [@nesssupport_bot](https://t.me/nesssupport_bot)
 * Linked group example: [@nessshonSupportGroup](https://t.me/nessshonSupportGroup)
 
 **Features**:
